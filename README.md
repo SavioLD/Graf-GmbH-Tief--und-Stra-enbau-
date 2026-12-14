@@ -18,7 +18,7 @@ Footer) – im CI von graf-bau.com.
 ## Live schalten (GitHub Pages)
 
 1. Repo-Settings → **Pages** → Source: **Deploy from a branch**, Branch: `main` / `/root`
-2. Nach ein paar Minuten unter `https://saviold.github.io/Graf-GmbH/` erreichbar
+2. Nach ein paar Minuten unter `https://saviold.github.io/Graf-GmbH-Tief--und-Stra-enbau-/` erreichbar
 
 ## CI
 
@@ -99,15 +99,17 @@ Jeder Schritt passt auf allen getesteten Geräten vollständig ins Bild.
 
 ## Lead Table
 
-**Offen:** Die Webhook-URL der Kachel fehlt noch. Sie wird in `index.html`
-an genau einer Stelle eingesetzt:
+Bewerbungen gehen an den **Ländle-Kompass-Eingang** der Kachel – die URL
+steht in `index.html` an genau einer Stelle:
 
 ```js
-var WEBHOOK_URL = "";   // ← hier die URL der Lead-Table-Kachel
+var WEBHOOK_URL = "https://recruiting.laendle-digital.com/api/eingang/ek_…";
 ```
 
-Solange das Feld leer ist, wird **nichts** gesendet; der Bewerber sieht
-einen Hinweis mit der Telefonnummer.
+Der Endpunkt nimmt nur `POST` an und erlaubt Anfragen von jeder Domain
+(CORS `*`, `Content-Type: application/json`) – die Seite sendet direkt von
+GitHub Pages aus. Ist das Feld leer, wird **nichts** gesendet und der
+Bewerber sieht einen Hinweis mit der Telefonnummer.
 
 Gesendet wird **nur** bei vollständiger, qualifizierter Bewerbung
 (`POST`, `Content-Type: application/json`). K.-o.-Abbrüche verlassen die
@@ -140,9 +142,17 @@ Die Feldnamen folgen der Konvention der bestehenden Lead-Table-Anbindungen
 derselben Agentur (ALWA, Schanbacher): `vorname`, `nachname`, `telefon`,
 `email` als Standardfelder, alles Weitere als Zusatzfelder.
 
-Gegen einen Test-Endpunkt geprüft: Vorname, Nachname, Telefon und E-Mail
-kommen je **genau einmal** im eigenen Feld an, kein Sammelfeld. Der
-Live-Test gegen die echte Kachel steht aus, bis die URL da ist.
+**Live-Test (14.12.2026):** Ein Testeintrag wurde über die Seite selbst
+abgeschickt (Herkunft `saviold.github.io`, Handy-Emulation): genau ein
+`POST`, vom Kompass angenommen, Erfolgsansicht erschienen. Im gesendeten
+Body stehen Vorname, Nachname, Telefon und E-Mail je **genau einmal** im
+eigenen Feld, kein Sammelfeld. Erkennbar an „TEST Testeintrag bitte
+loeschen“, Telefon `0000 000000`, `test@example.com` – bitte im Kompass
+löschen.
+
+Die Kompass-Oberfläche selbst ist login-geschützt; dass die Felder dort
+korrekt einsortiert sind, lässt sich nur im Kompass bzw. in der Lead Table
+sehen.
 
 ## Bildmaterial
 
@@ -157,7 +167,7 @@ Für die Creatives (Schritt 2) das Bildmaterial einfach zusätzlich in
 
 ## Noch zu prüfen
 
-- **Webhook-URL** der Lead-Table-Kachel (siehe oben).
+- Testeintrag im Kompass ansehen (Name/Telefon/E-Mail je einmal?) und löschen.
 - **Vollzeit** ist angenommen (Tag, Structured Data) – bitte bestätigen.
 - „Kein Fernverkehr“ ist aus der Vorgabe „Baustellenverkehr im Umkreis von
   50 km“ abgeleitet.
