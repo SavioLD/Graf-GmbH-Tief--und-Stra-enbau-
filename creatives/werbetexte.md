@@ -10,42 +10,50 @@ Stelle · Variante 3 = Problem → Lösung.
 
 Alle Fakten stammen von der Karriereseite bzw. graf-bau.com/karriere.
 
+Emojis sparsam als Orientierung: ✅ für die Voraussetzungen, 💶 🛡️ 🚲 🤝 für
+die Benefits (wie auf den Creatives), 🚛 📍 🛣️ für Job und Region, 👉 vor dem
+Aufruf. Überschriften bleiben ohne Emoji, damit sie ruhig und lesbar bleiben.
+
 ```
 VARIANTE 1
-Primärtext: Übertarifliche Prämien, betriebliche Altersvorsorge und ein Familienbetrieb, der seit 1934 auf sein Team setzt – das bietet dir Graf in Dietingen.
+Primärtext: Mehr als nur ein Fahrerjob – das bietet dir Graf in Dietingen:
+💶 Übertarifliche Prämien
+🛡️ Betriebliche Altersvorsorge
+🚲 Fahrrad- oder E-Bike-Leasing
+🤝 Familienbetrieb seit 1934
 
-Wir suchen einen LKW-Fahrer (m/w/d) für unseren Kipper im Baustellenverkehr. Unsere Baustellen liegen im Umkreis von rund 50 km – kein Fernverkehr.
+🚛 Wir suchen einen LKW-Fahrer (m/w/d) für unseren Kipper im Baustellenverkehr. Unsere Baustellen liegen im Umkreis von rund 50 km – kein Fernverkehr.
 
 Das bringst du mit:
-✔ LKW-Führerschein Klasse C oder CE
-✔ Erfahrung im Kipperbetrieb
+✅ LKW-Führerschein Klasse C oder CE
+✅ Erfahrung im Kipperbetrieb
 
-Bewirb dich in 60 Sekunden – ohne Anschreiben, ohne Lebenslauf.
+👉 Bewirb dich in 60 Sekunden – ohne Anschreiben, ohne Lebenslauf.
 Überschrift: LKW-Fahrer (m/w/d) – Kipper in Dietingen
-Beschreibung: Übertarifliche Prämien + Altersvorsorge
+Beschreibung: 💶 Übertarifliche Prämien + Altersvorsorge
 
 VARIANTE 2
-Primärtext: LKW-Fahrer (m/w/d) mit Kipper-Erfahrung gesucht – Graf GmbH Tief- und Straßenbau in Dietingen.
+Primärtext: 🚛 LKW-Fahrer (m/w/d) mit Kipper-Erfahrung gesucht – Graf GmbH Tief- und Straßenbau in Dietingen.
 
-Deine Aufgabe: Du fährst unseren Kipper im Baustellenverkehr und bringst Aushub, Schotter, Kies und Asphalt dorthin, wo gebaut wird – im Umkreis von rund 50 km.
+Deine Aufgabe: Du fährst unseren Kipper im Baustellenverkehr und bringst Aushub, Schotter, Kies und Asphalt dorthin, wo gebaut wird – 📍 im Umkreis von rund 50 km.
 
 Voraussetzungen:
-✔ LKW-Führerschein C oder CE
-✔ Erfahrung im Kipperbetrieb
-✔ Bereitschaft für Baustellenverkehr im Umkreis von 50 km
+✅ LKW-Führerschein C oder CE
+✅ Erfahrung im Kipperbetrieb
+✅ Bereitschaft für Baustellenverkehr im Umkreis von 50 km
 
-Passt alles? Dann beantworte 5 kurze Fragen – in 60 Sekunden erledigt, ohne Lebenslauf.
+Passt alles? 👉 Dann beantworte 5 kurze Fragen – in 60 Sekunden erledigt, ohne Lebenslauf.
 Überschrift: Kipper fahren im Baustellenverkehr
-Beschreibung: 5 kurze Fragen · ohne Lebenslauf
+Beschreibung: ⏱️ 5 kurze Fragen · ohne Lebenslauf
 
 VARIANTE 3
-Primärtext: Tagelang unterwegs, Termindruck auf der Autobahn, ständig weit weg? Fernverkehr ist nicht für jeden.
+Primärtext: Tagelang unterwegs, Termindruck auf der Autobahn, ständig weit weg? 🛣️ Fernverkehr ist nicht für jeden.
 
-Bei Graf in Dietingen fährst du Kipper im Baustellenverkehr – unsere Baustellen liegen im Umkreis von rund 50 km. Dazu: übertarifliche Prämien, betriebliche Altersvorsorge, E-Bike-Leasing und ein Familienbetrieb mit echtem Teamgeist.
+Bei Graf in Dietingen fährst du Kipper im Baustellenverkehr – 📍 unsere Baustellen liegen im Umkreis von rund 50 km. Dazu gibt es übertarifliche Prämien 💶, betriebliche Altersvorsorge, E-Bike-Leasing und einen Familienbetrieb mit echtem Teamgeist 🤝.
 
-Wichtig: Für die Stelle brauchst du einen LKW-Führerschein (C/CE) und Erfahrung im Kipperbetrieb.
+☝️ Wichtig: Für die Stelle brauchst du einen LKW-Führerschein (C/CE) und Erfahrung im Kipperbetrieb.
 
-Jetzt in 60 Sekunden bewerben – ohne Lebenslauf.
+👉 Jetzt in 60 Sekunden bewerben – ohne Lebenslauf.
 Überschrift: Genug vom Fernverkehr? 50 km Umkreis
-Beschreibung: LKW-Fahrer (m/w/d) · Dietingen
+Beschreibung: 🚛 LKW-Fahrer (m/w/d) · Dietingen
 ```
