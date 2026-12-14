@@ -13,6 +13,7 @@ Footer) – im CI von graf-bau.com.
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt)
 - `bilder/` – Logo, Favicon, Hero-Foto; **hier das Bildmaterial für die Creatives ablegen**
+- `creatives/` – Meta-Ads-Creatives, Facebook-Profil- und Titelbild, Werbetexte
 - `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
 
 ## Live schalten (GitHub Pages)
@@ -158,12 +159,44 @@ sehen.
 
 | Datei | verwendet für |
 |---|---|
-| `graf-logo-weiss.webp` | Topbar, Hero, Footer (Original von graf-bau.com) |
+| `graf-logo-weiss.webp` | Topbar, Hero, Footer (Original von graf-bau.com, 300 × 100) |
+| `graf-logo-weiss-600.webp` | Creatives, Facebook-Bilder (Original von graf-bau.com, 600 × 200 – größer gibt es dort nicht) |
 | `graf-favicon.webp` | Favicon (Original von graf-bau.com) |
-| `graf-lkw-kipper.jpg` | Hero-Hintergrund (Foto aus dem Briefing) |
+| `graf-lkw-kipper.jpg` | Hero-Hintergrund und alle Creatives (Foto aus dem Briefing) |
 
-Für die Creatives (Schritt 2) das Bildmaterial einfach zusätzlich in
-`bilder/` hochladen.
+Weitere Fotos einfach zusätzlich in `bilder/` hochladen – die Creatives
+lassen sich dann mit neuem Bildmaterial neu rendern.
+
+## Creatives (Meta Ads)
+
+Alle Dateien liegen in `creatives/`, im CI der Karriereseite (Anthrazit,
+Graf-Oliv, Dunkelgrün, helles Oliv als Akzent · Bebas Neue + Red Hat Text).
+Gestaltungselement ist die Schräge der Logo-Balken (23°). Das Logo ist
+überall das unveränderte Original.
+
+| Datei | Format | Ansatz |
+|---|---|---|
+| `graf-lkw-stelle-4x5.png` / `-9x16.png` | 1080 × 1350 / 1080 × 1920 | Stellenanzeige im Flyer-Aufbau: Anforderungen + Angebot |
+| `graf-lkw-check-4x5.png` / `-9x16.png` | 1080 × 1350 / 1080 × 1920 | Qualifizierer „Du fährst Kipper?“ – drei Haken = die drei Pflichtkriterien |
+| `graf-lkw-revier-4x5.png` / `-9x16.png` | 1080 × 1350 / 1080 × 1920 | Problem → Lösung: „Genug vom Fernverkehr? Dein Revier: 50 km.“ |
+| `facebook-profilbild.png` | 1080 × 1080 | Original-Logo mittig, Rand für den runden Zuschnitt |
+| `facebook-titelbild.png` | 1640 × 856 | Logo + Claim in der Sicherheitszone 1092 × 616, unten rechts nur Foto |
+| `werbetexte.md` | – | 3 Textvarianten (Primärtext, Überschrift, Beschreibung) |
+
+Alle Creatives nennen die Pflicht-Voraussetzungen (Führerschein C/CE,
+Kipper-Erfahrung) – das filtert unpassende Bewerber schon in der Anzeige.
+
+**Neu rendern** (z. B. nach neuem Foto oder Textänderung):
+
+```
+node creatives/build.mjs            # alles
+node creatives/build.mjs revier     # nur Dateien, deren Name „revier“ enthält
+```
+
+Das Skript prüft vor jedem Export automatisch: kein Text läuft über,
+9:16-Inhalte liegen zwischen y = 250 und y = 1500 (frei von der
+Stories-/Reels-Oberfläche), das Titelbild-Logo und der Claim liegen in der
+Sicherheitszone, das Profilbild-Logo hat Abstand zum Kreisrand.
 
 ## Noch zu prüfen
 
@@ -172,6 +205,9 @@ Für die Creatives (Schritt 2) das Bildmaterial einfach zusätzlich in
 - „Kein Fernverkehr“ ist aus der Vorgabe „Baustellenverkehr im Umkreis von
   50 km“ abgeleitet.
 - Benefits stammen 1:1 von graf-bau.com/karriere.
+- Creatives sind im Graf-CI (Grün/Oliv/Anthrazit) – nicht in Blau-Grau.
+- Für die Creatives gab es nur das LKW-Foto aus dem Briefing; mit mehr
+  Fotos (Team, Baustelle, Fahrer am Kipper) lassen sich weitere Motive bauen.
 - Impressum und Datenschutz verlinken auf graf-bau.com.
 - Analytics-Snippet wie auf der ALWA-Seite (`analytics.laendle-digital.com`,
   `data-website-id="graf_gmbh"`) – ID bei Bedarf anpassen oder entfernen.
