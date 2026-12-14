@@ -1,0 +1,10 @@
+Hier das Bildmaterial für die Creatives (Meta Ads) und die Facebook-Bilder ablegen.
+
+Bereits vorhanden:
+- graf-logo-weiss.webp  – Original-Logo von graf-bau.com (unverändert)
+- graf-favicon.webp     – Original-Favicon von graf-bau.com
+- graf-lkw-kipper.jpg   – Foto aus dem Briefing (Hero der Karriereseite)
+
+Gern dazu, falls vorhanden:
+- Logo in hoher Auflösung bzw. als SVG/PNG (hell und dunkel)
+- Fotos von LKW, Fuhrpark, Baustellen und Team
