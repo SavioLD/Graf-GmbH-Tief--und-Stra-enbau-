@@ -174,14 +174,23 @@ Graf-Oliv, Dunkelgrün, helles Oliv als Akzent · Bebas Neue + Red Hat Text).
 Gestaltungselement ist die Schräge der Logo-Balken (23°). Das Logo ist
 überall das unveränderte Original.
 
-| Datei | Format | Ansatz |
-|---|---|---|
-| `graf-lkw-stelle-4x5.png` / `-9x16.png` | 1080 × 1350 / 1080 × 1920 | Stellenanzeige im Flyer-Aufbau: Anforderungen + Angebot |
-| `graf-lkw-check-4x5.png` / `-9x16.png` | 1080 × 1350 / 1080 × 1920 | Qualifizierer „Du fährst Kipper?“ – drei Haken = die drei Pflichtkriterien |
-| `graf-lkw-revier-4x5.png` / `-9x16.png` | 1080 × 1350 / 1080 × 1920 | Problem → Lösung: „Genug vom Fernverkehr? Dein Revier: 50 km.“ |
-| `facebook-profilbild.png` | 1080 × 1080 | Original-Logo mittig, Rand für den runden Zuschnitt |
-| `facebook-titelbild.png` | 1640 × 856 | Logo + Claim in der Sicherheitszone 1092 × 616, unten rechts nur Foto |
-| `werbetexte.md` | – | 3 Textvarianten (Primärtext, Überschrift, Beschreibung) |
+Jedes Motiv gibt es in allen drei Platzierungen – ein Ordner je Format:
+
+| Ordner | Format | Größe | Platzierung |
+|---|---|---|---|
+| `creatives/story/` | 9:16 | 1080 × 1920 | Stories, Reels |
+| `creatives/post/` | 4:5 | 1080 × 1350 | Feed (Facebook, Instagram) |
+| `creatives/querformat/` | 1.91:1 | 1200 × 628 | Feed quer, Marketplace, Audience Network |
+| `creatives/facebook/` | 1:1 / Titelbild | 1080 × 1080 / 1640 × 856 | Facebook-Profil- und Titelbild |
+
+| Motiv | Ansatz |
+|---|---|
+| `graf-lkw-stelle-…` | Stellenanzeige im Flyer-Aufbau: Anforderungen + Angebot, Störer „Umkreis 50 km“ |
+| `graf-lkw-check-…` | Qualifizierer „Du fährst Kipper?“ – drei Haken = die drei Pflichtkriterien |
+| `graf-lkw-revier-…` | Problem → Lösung: „Genug vom Fernverkehr? Dein Revier: 50 km.“ |
+
+Dazu `werbetexte.md` mit den 3 Textvarianten (Primärtext, Überschrift,
+Beschreibung) – jede passt zu jedem Creative und jedem Format.
 
 Alle Creatives nennen die Pflicht-Voraussetzungen (Führerschein C/CE,
 Kipper-Erfahrung) – das filtert unpassende Bewerber schon in der Anzeige.
@@ -190,13 +199,15 @@ Kipper-Erfahrung) – das filtert unpassende Bewerber schon in der Anzeige.
 
 ```
 node creatives/build.mjs            # alles
-node creatives/build.mjs revier     # nur Dateien, deren Name „revier“ enthält
+node creatives/build.mjs revier     # nur ein Motiv
+node creatives/build.mjs querformat # nur ein Format
 ```
 
 Das Skript prüft vor jedem Export automatisch: kein Text läuft über,
-9:16-Inhalte liegen zwischen y = 250 und y = 1500 (frei von der
+Story-Inhalte liegen zwischen y = 250 und y = 1500 (frei von der
 Stories-/Reels-Oberfläche), das Titelbild-Logo und der Claim liegen in der
-Sicherheitszone, das Profilbild-Logo hat Abstand zum Kreisrand.
+Sicherheitszone, das Profilbild-Logo hat Abstand zum Kreisrand, im
+Querformat berührt kein Text die schrägen Balken vor dem Foto.
 
 ## Noch zu prüfen
 

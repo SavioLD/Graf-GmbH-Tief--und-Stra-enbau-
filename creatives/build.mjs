@@ -16,7 +16,7 @@
    ===================================================================== */
 
 import { createRequire } from 'node:module';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -121,7 +121,8 @@ const decoBottom = tall => tall ? bar(-80, 1830, 520, 30, CI.olive) + bar(470, 1
    Foto oben, schräge Kante mit CI-Balken, Logo-Badge, Störer,
    große Stelle, "Das bringst du mit" / "Das bieten wir", CTA.
    ===================================================================== */
-function motivStelle({ w, h, tall }) {
+function motivStelle({ w, h, tall, quer }) {
+  if (quer) return stelleQuer();
   const edgeL = tall ? 760 : 600;             // Fotokante links (y)
   const edgeR = edgeL - 150;                  // steigt nach rechts – wie die Logo-Balken
   const css = `${BADGE_CSS}
@@ -172,7 +173,8 @@ ${decoBottom(tall)}`);
    MOTIV 2 · CHECK – Qualifizierer: nennt die drei K.-o.-Kriterien,
    filtert auf Qualität statt Masse. Headline als schräge Banderolen.
    ===================================================================== */
-function motivCheck({ w, h, tall }) {
+function motivCheck({ w, h, tall, quer }) {
+  if (quer) return checkQuer();
   const P = tall ? 840 : 600;                 // Fotohöhe (links)
   const bandsTop = P - (tall ? 220 : 210);
   const css = `${BADGE_CSS}
@@ -221,7 +223,8 @@ ${decoBottom(tall)}`);
    MOTIV 3 · REVIER – Problem → Lösung: "Genug vom Fernverkehr?"
    Große Zahl, Foto im Schrägfenster, daneben die zwei Logo-Balken.
    ===================================================================== */
-function motivRevier({ w, h, tall }) {
+function motivRevier({ w, h, tall, quer }) {
+  if (quer) return revierQuer();
   const winH = tall ? 400 : 350;
   const t = Math.tan(SLANT * Math.PI / 180);
   const css = `${BADGE_CSS}
@@ -260,6 +263,126 @@ h1 .l2 small{font-family:'Red Hat Text';font-size:31px;font-weight:700;letter-sp
   <div class="foot"><span class="btn">${T.cta}${ICON_ARROW}</span><small>${T.ctaKlein}</small></div>
 </div>
 ${decoBottom(tall)}`);
+}
+
+/* =====================================================================
+   QUERFORMAT 1200 × 628 (1.91 : 1) – Feed quer, Marketplace, Audience
+   Network. Text links auf Anthrazit, Foto rechts im Schrägfenster mit
+   den zwei Logo-Balken davor. Inhalte wie im Post, nur kompakter.
+   ===================================================================== */
+const QW = 1200, QH = 628, QPAD = 44;
+const QT = Math.tan(SLANT * Math.PI / 180);
+/* Fotofenster rechts: x0 = linke Unterkante des Fensters */
+const quarFenster = (x0, bg) => `
+${bar(x0 - 122, 0, 64, QH, CI.olive)}${bar(x0 - 46, 0, 24, QH, CI.green)}
+<div class="qwin" style="left:${x0}px"><div class="photo" style="${bg}"></div></div>`;
+const QUER_CSS = (x0, rechts = 60) => `
+.qwin{position:absolute;top:0;height:${QH}px;width:${QW}px;transform:skewX(-${SLANT}deg);transform-origin:0 100%;overflow:hidden}
+.qwin .photo{top:0;bottom:0;left:-${Math.round(QH * QT) + 20}px;width:${QW - x0 + Math.round(QH * QT) + 80}px;transform:skewX(${SLANT}deg);transform-origin:0 100%}
+.stack{position:absolute;left:${QPAD}px;top:40px;bottom:40px;right:${QW - x0 + rechts}px;display:flex;flex-direction:column}
+.qlogo{width:170px}
+.foot{margin-top:auto;display:flex;align-items:center;gap:18px}
+.btn{font-size:30px;padding:15px 22px 11px;border-radius:9px;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 -4px 0 rgba(0,0,0,.18)}
+.btn svg{width:24px;height:24px;margin-top:-4px}
+.foot small{font-size:15px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.72)}
+`;
+
+function stelleQuer() {
+  const x0 = 660;
+  const css = `${QUER_CSS(x0, 20)}
+.stoerer{position:absolute;right:40px;top:36px;width:146px;height:146px;border-radius:50%;background:${CI.acc};color:${CI.dark};display:grid;place-content:center;text-align:center;transform:rotate(-9deg);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.stoerer::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(27,31,29,.55)}
+.stoerer small{font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.stoerer b{font-family:'Bebas Neue';font-weight:400;font-size:64px;line-height:.86;margin-top:3px}
+.kicker{font-size:17px;margin-top:24px}
+h1{font-size:108px;margin-top:4px;white-space:nowrap}
+h1 span{font-size:.42em;color:${CI.acc};margin-left:10px;letter-spacing:.04em}
+.sub{font-size:19px;font-weight:600;color:rgba(255,255,255,.86);margin-top:6px}
+.list{gap:10px;margin-top:22px;justify-items:start}
+.list li{font-size:21px;gap:10px}
+.list i{width:26px;height:26px;margin-top:-1px;border-radius:6px;background:${CI.olive}}
+.bieten{display:flex;gap:16px;margin-top:18px;font-size:16px;font-weight:700;color:${CI.acc}}
+.bieten span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bieten i{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:${CI.green};outline:1.5px solid rgba(185,207,127,.35)}
+.bieten i svg{width:62%;height:62%}
+`;
+  return page(QW, QH, css, `
+${quarFenster(x0, 'background-position:44% 40%')}
+<div class="stoerer"><small>Umkreis</small><b>50 km</b></div>
+<div class="stack">
+  <div class="qlogo"><img class="logo" src="${LOGO}" alt="Graf"></div>
+  <div class="kicker">Wir suchen dich als</div>
+  <h1 class="d">${T.stelle}<span>${T.mwd}</span></h1>
+  <div class="sub">Kipper im Baustellenverkehr · Standort ${T.ort}</div>
+  <ul class="list">${T.muss.map(x => `<li><i>${ICON_CHECK}</i><span>${x}</span></li>`).join('')}</ul>
+  <div class="bieten">${['Übertarifliche Prämien', 'Altersvorsorge', 'Seit 1934'].map(x => `<span><i>${ICON_PLUS}</i>${x}</span>`).join('')}</div>
+  <div class="foot"><span class="btn">${T.cta}${ICON_ARROW}</span><small>${T.ctaKlein}</small></div>
+</div>`);
+}
+
+function checkQuer() {
+  const x0 = 720;
+  const css = `${QUER_CSS(x0, 100)}
+.row{display:flex;align-items:center;gap:18px}
+.row .qlogo{width:150px}
+.pill{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:${CI.olive};padding:8px 13px 7px;border-radius:999px;white-space:nowrap}
+.bands{display:flex;flex-direction:column;align-items:flex-start;margin:16px 0 0 -${QPAD}px}
+.band{position:relative;padding:0 30px 0 ${QPAD}px}
+.band::before{content:"";position:absolute;inset:0 0 0 -60px;transform:skewX(-${SLANT}deg);transform-origin:0 100%;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.band span{position:relative;display:block;font-family:'Bebas Neue';line-height:1}
+.b1::before{background:${CI.olive}}
+.b1 span{font-size:62px;padding-top:7px;color:#fff}
+.b2::before{background:#fff}
+.b2 span{font-size:104px;padding-top:8px;color:${CI.olive};margin-bottom:-6px}
+.checks{list-style:none;display:grid;gap:10px;margin-top:20px}
+.checks li{display:flex;align-items:center;gap:12px;background:#fff;color:${CI.dark};border-radius:9px;padding:9px 14px;font-size:19px;font-weight:700;line-height:1.2;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.checks li i{flex:0 0 auto;width:28px;height:28px;border-radius:6px;background:${CI.olive};display:grid;place-items:center}
+.checks li i svg{width:18px;height:18px}
+.checks li small{display:block;font-size:14px;font-weight:600;color:#5d6862;margin-top:1px}
+.foot{gap:24px}
+.foot b{font-family:'Bebas Neue';font-weight:400;font-size:32px;line-height:1;letter-spacing:.03em}
+`;
+  return page(QW, QH, css, `
+${quarFenster(x0, 'background-size:900px 1200px;background-position:-74px -250px')}
+<div class="stack">
+  <div class="row"><div class="qlogo"><img class="logo" src="${LOGO}" alt="Graf"></div><div class="pill">${T.stelle} ${T.mwd}</div></div>
+  <div class="bands"><div class="band b1"><span>Du fährst</span></div><div class="band b2"><span>Kipper?</span></div></div>
+  <ul class="checks">
+    <li><i>${ICON_CHECK}</i><span>einen LKW-Führerschein C/CE hast</span></li>
+    <li><i>${ICON_CHECK}</i><span>Erfahrung im Kipperbetrieb mitbringst</span></li>
+    <li><i>${ICON_CHECK}</i><span>Baustellenverkehr fahren willst<small>Umkreis 50&nbsp;km um ${T.ort} – kein Fernverkehr</small></span></li>
+  </ul>
+  <div class="foot"><b>Alle drei Haken?</b><span class="btn">Bewerben${ICON_ARROW}</span></div>
+</div>`);
+}
+
+function revierQuer() {
+  const x0 = 720;
+  const css = `${QUER_CSS(x0)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row .qlogo{width:150px}
+.kicker{font-size:17px}
+h1{margin-top:14px}
+h1 .l1{display:block;font-size:80px;line-height:.9}
+h1 .l2{display:flex;align-items:flex-end;gap:16px}
+h1 .l2 b{font-weight:400;font-size:186px;line-height:.8;color:${CI.acc};padding-top:.08em}
+h1 .l2 small{font-family:'Red Hat Text';font-size:19px;font-weight:700;letter-spacing:0;line-height:1.25;color:rgba(255,255,255,.9);padding-bottom:6px}
+.text p{margin-top:18px;font-size:19px;font-weight:600;line-height:1.32;color:rgba(255,255,255,.9)}
+.text p b{color:#fff}
+.chips{display:flex;gap:8px;margin-top:12px}
+.chips span{white-space:nowrap;font-size:15px;font-weight:700;border:1.5px solid rgba(185,207,127,.55);color:${CI.acc};padding:6px 11px 5px;border-radius:999px}
+`;
+  return page(QW, QH, css, `
+${quarFenster(x0, 'background-size:1200px 1600px;background-position:-6px -628px')}
+<div class="stack">
+  <div class="row"><div class="kicker">Genug vom Fernverkehr?</div><div class="qlogo"><img class="logo" src="${LOGO}" alt="Graf"></div></div>
+  <h1 class="d"><span class="l1">Dein Revier:</span><span class="l2"><b>50 km.</b><small>Umkreis um<br>${T.ort}.</small></span></h1>
+  <div class="text">
+    <p><b>${T.stelle} ${T.mwd}</b> für den Kipper im Baustellenverkehr. Mit LKW-Führerschein C/CE und Kipper-Erfahrung.</p>
+    <div class="chips">${['Übertarifliche Prämien', 'Altersvorsorge', 'E-Bike-Leasing', 'Seit 1934'].map(x => `<span>${x}</span>`).join('')}</div>
+  </div>
+  <div class="foot"><span class="btn">${T.cta}${ICON_ARROW}</span><small>${T.ctaKlein}</small></div>
+</div>`);
 }
 
 /* =====================================================================
@@ -305,16 +428,24 @@ ${bar(x0 - 150, 0, 80, h, CI.olive)}${bar(x0 - 54, 0, 30, h, CI.green)}
 }
 
 /* ---------- Auftrag ---------- */
-const FORMATE = { '4x5': { w: 1080, h: 1350, tall: false }, '9x16': { w: 1080, h: 1920, tall: true } };
-const MOTIVE  = { stelle: motivStelle, check: motivCheck, revier: motivRevier };
+// Ordner = Platzierung im Werbeanzeigenmanager
+const FORMATE = {
+  story:      { w: 1080, h: 1920, tall: true },                // 9:16  · Stories, Reels
+  post:       { w: 1080, h: 1350, tall: false },               // 4:5   · Feed
+  querformat: { w: QW,   h: QH,   tall: false, quer: true },   // 1.91:1 · Feed quer, Marketplace
+};
+const KURZ = { story: 'story', post: 'post', querformat: 'quer' };
+const MOTIVE = { stelle: motivStelle, check: motivCheck, revier: motivRevier };
 const JOBS = [];
-for (const [m, fn] of Object.entries(MOTIVE))
-  for (const [f, fmt] of Object.entries(FORMATE))
-    JOBS.push({ datei: `graf-lkw-${m}-${f}.png`, w: fmt.w, h: fmt.h, html: fn(fmt),
-      // 9:16 (Stories/Reels): oben ~250 px und unten ~420 px liegen unter der App-Oberfläche
-      safe: fmt.tall ? { sel: '.stack,.badge,.stoerer,.pill', x0: 0, y0: 250, x1: 1080, y1: 1500 } : null });
-JOBS.push({ datei: 'facebook-profilbild.png', w: 1080, h: 1080, html: fbProfil(), rund: true });
-JOBS.push({ datei: 'facebook-titelbild.png',  w: 1640, h: 856,  html: fbTitel(),
+for (const [f, fmt] of Object.entries(FORMATE))
+  for (const [m, fn] of Object.entries(MOTIVE))
+    JOBS.push({ datei: `${f}/graf-lkw-${m}-${KURZ[f]}-${fmt.w}x${fmt.h}.png`, w: fmt.w, h: fmt.h, html: fn(fmt),
+      // Story: oben ~250 px und unten ~420 px liegen unter der App-Oberfläche
+      safe: fmt.tall ? { sel: '.stack,.badge,.stoerer,.pill', x0: 0, y0: 250, x1: 1080, y1: 1500 } : null,
+      // Querformat: Text darf die Logo-Balken vor dem Foto nicht berühren
+      kante: fmt.quer ? true : false });
+JOBS.push({ datei: 'facebook/facebook-profilbild-1080x1080.png', w: 1080, h: 1080, html: fbProfil(), rund: true });
+JOBS.push({ datei: 'facebook/facebook-titelbild-1640x856.png',  w: 1640, h: 856,  html: fbTitel(),
   safe: { sel: '.txt', x0: 274, y0: 120, x1: 1366, y1: 736 } });
 
 const nur = process.argv.slice(2);
@@ -328,14 +459,14 @@ for (const job of JOBS) {
   await p.setContent(job.html, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   // Qualitätsprüfung: nichts darf aus dem Inhaltsbereich oder dem Bild laufen
-  const fehler = await p.evaluate(({ W, H, S, R }) => {
+  const fehler = await p.evaluate(({ W, H, S, R, K }) => {
     const out = [];
     for (const st of document.querySelectorAll('.stack')) {
       const r = st.getBoundingClientRect();
       if (st.scrollHeight > st.clientHeight + 1) out.push(`Inhalt ${st.scrollHeight - st.clientHeight}px zu hoch`);
       for (const el of st.querySelectorAll('*')) {
         const e = el.getBoundingClientRect();
-        if (e.width && (e.right > r.right + 1 || e.left < r.left - 1) && !el.closest('.win')) out.push('zu breit: ' + (el.className || el.tagName) + ' ' + Math.round(e.right));
+        if (e.width && (e.right > r.right + 1 || e.left < r.left - 1) && !el.closest('.win') && !el.closest('.bands')) out.push('zu breit: ' + (el.className || el.tagName) + ' ' + Math.round(e.right));
       }
     }
     for (const el of document.querySelectorAll('h1,.txt,.pill,.btn,.badge .logo')) {
@@ -352,9 +483,23 @@ for (const job of JOBS) {
       for (const [x, y] of [[e.left, e.top], [e.right, e.top], [e.left, e.bottom], [e.right, e.bottom]])
         if (Math.hypot(x - W / 2, y - H / 2) > W / 2 - 120) out.push('Logo zu nah am Kreisrand');
     }
+    if (K) { // Querformat: Abstand zum ersten Logo-Balken (Schräge) – Text, Buttons, Karten
+      const b = document.querySelector('.bar').getBoundingClientRect();   // umschließendes Rechteck des Balkens
+      const t = Math.tan(23 * Math.PI / 180), xUnten = b.left;            // Unterkante links
+      const teile = [...document.querySelectorAll('.stack .btn, .stack li, .stack .chips span, .stack img, .stack .pill, .stack .bieten span, .stack .band span')].map(e => [e, e.getBoundingClientRect()]);
+      const walker = document.createTreeWalker(document.querySelector('.stack'), NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) { const n = walker.currentNode; if (!n.textContent.trim()) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        for (const r of rg.getClientRects()) teile.push([n.parentElement, r]); }
+      for (const [el, r] of teile) {
+        const grenze = xUnten + (H - r.bottom) * t - 14;
+        if (r.right > grenze) out.push(`berührt Balken: ${(el.className || el.tagName)} (${Math.round(r.right)} > ${Math.round(grenze)})`);
+      }
+    }
     return out;
-  }, { W: job.w, H: job.h, S: job.safe || null, R: !!job.rund });
+  }, { W: job.w, H: job.h, S: job.safe || null, R: !!job.rund, K: !!job.kante });
   if (fehler.length) { console.error('✗', job.datei, fehler.join(' | ')); process.exitCode = 1; }
+  mkdirSync(dirname(join(HERE, job.datei)), { recursive: true });
   await p.screenshot({ path: join(HERE, job.datei), clip: { x: 0, y: 0, width: job.w, height: job.h } });
   console.log('✓', job.datei, `${job.w}×${job.h}`);
 }
