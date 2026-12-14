@@ -195,6 +195,20 @@ Beschreibung) – jede passt zu jedem Creative und jedem Format.
 Alle Creatives nennen die Pflicht-Voraussetzungen (Führerschein C/CE,
 Kipper-Erfahrung) – das filtert unpassende Bewerber schon in der Anzeige.
 
+**Emojis** – sparsam, je Motiv 3–5, immer mit Bedeutung:
+
+| Motiv | Emojis |
+|---|---|
+| Stelle | 🚛 Kipper · 📍 Standort · 💶 Prämien · 🛡️ Altersvorsorge · 🤝 Familienbetrieb |
+| Check | 🚛 neben „Kipper?“ · 👇 vor den Haken · ✅ bei „Alle drei Haken?“ |
+| Revier | 🛣️ bei „Genug vom Fernverkehr?“ · 💶 🛡️ 🚲 in den Benefit-Chips |
+
+Gerendert mit Noto Color Emoji (OFL), als kleine Teilmenge eingebettet
+(`creatives/fonts/noto-color-emoji-subset.woff2`) – die Bilder sehen so auf
+jedem Rechner gleich aus. Ein neues Emoji muss vorher in diese Datei
+(Google Fonts, `family=Noto+Color+Emoji&text=…`); das Skript bricht sonst
+mit einem Hinweis ab. Facebook-Profil- und Titelbild bleiben ohne Emojis.
+
 **Neu rendern** (z. B. nach neuem Foto oder Textänderung):
 
 ```

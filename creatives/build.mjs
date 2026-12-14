@@ -49,7 +49,21 @@ const PHOTO = dataUri('bilder/graf-lkw-kipper.jpg', 'image/jpeg');        // Fot
 const font  = f => readFileSync(join(HERE, 'fonts', f)).toString('base64');
 const FONTS = `
 @font-face{font-family:'Bebas Neue';font-weight:400;font-display:block;src:url(data:font/woff2;base64,${font('bebas-neue-latin-400.woff2')}) format('woff2')}
-@font-face{font-family:'Red Hat Text';font-weight:300 700;font-display:block;src:url(data:font/woff2;base64,${font('red-hat-text-latin-var.woff2')}) format('woff2')}`;
+@font-face{font-family:'Red Hat Text';font-weight:300 700;font-display:block;src:url(data:font/woff2;base64,${font('red-hat-text-latin-var.woff2')}) format('woff2')}
+@font-face{font-family:'Graf Emoji';font-display:block;src:url(data:font/woff2;base64,${font('noto-color-emoji-subset.woff2')}) format('woff2')}`;
+
+/* ---------- Emojis – sparsam und immer mit Bedeutung ----------
+   Noto Color Emoji (Vektor, OFL), als Teilmenge eingebettet: Die Bilder
+   sehen damit auf jedem Rechner gleich aus. Neue Emojis müssen erst in
+   fonts/noto-color-emoji-subset.woff2 aufgenommen werden (README). */
+const E = {
+  lkw: '🚛', ort: '📍', geld: '💶', schutz: '🛡️', hand: '🤝',
+  unten: '👇', haken: '✅', strasse: '🛣️', rad: '🚲',
+};
+const EMOJI_OK = new Set(Object.values(E).map(x => x.replace('\uFE0F', '')));
+const em = (x, style = '') => `<span class="e"${style ? ` style="${style}"` : ''}>${x}</span>`;
+const BIETEN_E = [[E.geld, 'Übertarifliche Prämien'], [E.schutz, 'Betriebliche Altersvorsorge'], [E.hand, 'Familienbetrieb seit 1934']];
+const CHIPS_E  = [[E.geld, 'Übertarifliche Prämien'], [E.schutz, 'Altersvorsorge'], [E.rad, 'E-Bike-Leasing']];
 
 /* ---------- Inhalte – geprüft gegen index.html ---------- */
 const T = {
@@ -83,8 +97,9 @@ const bar = (x, y, w, h, color, extra = '') =>
 const BASE_CSS = (w, h) => `${FONTS}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:${w}px;height:${h}px;overflow:hidden}
-body{position:relative;background:${CI.dark};color:#fff;font-family:'Red Hat Text',sans-serif;-webkit-font-smoothing:antialiased}
-.d{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.9;letter-spacing:.012em}
+body{position:relative;background:${CI.dark};color:#fff;font-family:'Red Hat Text','Graf Emoji',sans-serif;-webkit-font-smoothing:antialiased}
+.e{font-family:'Graf Emoji';font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;line-height:0;position:relative}
+.d{font-family:'Bebas Neue','Graf Emoji',sans-serif;font-weight:400;line-height:.9;letter-spacing:.012em}
 .abs{position:absolute}
 .photo{position:absolute;background-image:url(${PHOTO});background-size:cover;background-repeat:no-repeat}
 .bar{position:absolute;transform:skewX(-${SLANT}deg);transform-origin:0 100%}
@@ -145,7 +160,7 @@ h1 span{font-size:.4em;color:${CI.acc};margin-left:14px;letter-spacing:.04em}
 .list li{font-size:27px;gap:14px}
 .list i{width:38px;height:38px;margin-top:-2px}
 .muss i{background:${CI.olive}}
-.bieten i{background:${CI.green};outline:2px solid rgba(185,207,127,.35)}
+.bieten i{background:none;font-size:30px;margin-top:-3px}
 .foot{padding-top:26px}
 .firma{font-size:21px;color:rgba(255,255,255,.45);font-weight:500;margin-top:20px}
 `;
@@ -158,10 +173,10 @@ ${badge(`right:90px;top:${edgeR - 150}px`)}
 <div class="stack">
   <div class="kicker">Wir suchen dich als</div>
   <h1 class="d">${T.stelle}<span>${T.mwd}</span></h1>
-  <div class="sub">Kipper im Baustellenverkehr · Standort ${T.ort}</div>
+  <div class="sub">${em(E.lkw)} Kipper im Baustellenverkehr · ${em(E.ort)} Standort ${T.ort}</div>
   <div class="cols">
     <div><h2>Das bringst du mit</h2><ul class="list muss">${T.muss.map(x => `<li><i>${ICON_CHECK}</i><span>${x}</span></li>`).join('')}</ul></div>
-    <div><h2>Das bieten wir</h2><ul class="list bieten">${T.bieten.map(x => `<li><i>${ICON_PLUS}</i><span>${x}</span></li>`).join('')}</ul></div>
+    <div><h2>Das bieten wir</h2><ul class="list bieten">${BIETEN_E.map(([e, x]) => `<li><i>${em(e)}</i><span>${x}</span></li>`).join('')}</ul></div>
   </div>
   <div class="foot"><span class="btn">${T.cta}${ICON_ARROW}</span><small>${T.ctaKlein}</small></div>
   ${tall ? `<div class="firma">${T.firma}</div>` : ''}
@@ -183,12 +198,12 @@ function motivCheck({ w, h, tall, quer }) {
 .bands{position:absolute;left:0;top:${bandsTop}px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .band{position:relative;padding:0 48px 0 64px}
 .band::before{content:"";position:absolute;inset:0 0 0 -80px;transform:skewX(-${SLANT}deg);transform-origin:0 100%;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.band span{position:relative;display:block;font-family:'Bebas Neue';line-height:1}
+.band > span{position:relative;display:block;font-family:'Bebas Neue';line-height:1}
 .b1::before{background:${CI.olive}}
-.b1 span{font-size:124px;padding-top:14px;color:#fff}
+.b1 > span{font-size:124px;padding-top:14px;color:#fff}
 .b2::before{background:#fff}
-.b2 span{font-size:206px;padding-top:16px;color:${CI.dark};margin-bottom:-12px}
-.b2 span em{font-style:normal;color:${CI.olive}}
+.b2 > span{font-size:206px;padding-top:16px;color:${CI.dark};margin-bottom:-12px}
+.b2 > span em{font-style:normal;color:${CI.olive}}
 .pill{position:absolute;right:64px;top:${tall ? 300 : 92}px;font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase;background:${CI.dark};padding:13px 22px 11px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .stack{top:${bandsTop + (tall ? 380 : 370)}px;bottom:${tall ? 420 : 62}px}
 .sub{font-size:32px;font-weight:600;color:rgba(255,255,255,.9)}
@@ -199,22 +214,22 @@ function motivCheck({ w, h, tall, quer }) {
 .checks li small{display:block;font-size:23px;font-weight:600;color:#5d6862;margin-top:2px}
 .foot{justify-content:space-between;padding-top:24px}
 .foot b{font-family:'Bebas Neue';font-weight:400;font-size:50px;line-height:1;letter-spacing:.03em}
-.foot b span{display:block;font-family:'Red Hat Text';font-size:24px;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.72);margin-top:8px}
+.foot b > span:not(.e){display:block;font-family:'Red Hat Text';font-size:24px;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.72);margin-top:8px}
 `;
   return page(w, h, css, `
 <div class="photo" style="left:0;top:0;width:${w}px;height:${P}px;background-position:${tall ? '66% 40%' : '66% 50%'}"></div>
 <div class="s1"></div>
 ${badge(`left:40px;top:${tall ? 270 : 56}px`, 270)}
 <div class="pill">${T.stelle} ${T.mwd}</div>
-<div class="bands"><div class="band b1"><span>Du fährst</span></div><div class="band b2"><span><em>Kipper?</em></span></div></div>
+<div class="bands"><div class="band b1"><span>Du fährst</span></div><div class="band b2"><span><em>Kipper?</em> ${em(E.lkw, 'font-size:.56em;top:-.2em')}</span></div></div>
 <div class="stack">
-  <div class="sub">Dann passt du zu uns, wenn du …</div>
+  <div class="sub">Dann passt du zu uns, wenn du … ${em(E.unten)}</div>
   <ul class="checks">
     <li><i>${ICON_CHECK}</i><span>einen LKW-Führerschein C/CE hast</span></li>
     <li><i>${ICON_CHECK}</i><span>Erfahrung im Kipperbetrieb mitbringst</span></li>
     <li><i>${ICON_CHECK}</i><span>Baustellenverkehr fahren willst<small>im Umkreis von 50&nbsp;km um ${T.ort} – kein Fernverkehr</small></span></li>
   </ul>
-  <div class="foot"><b>Alle drei Haken?<span>Bewerben in 60 Sek. – ohne Lebenslauf</span></b><span class="btn">Bewerben${ICON_ARROW}</span></div>
+  <div class="foot"><b>Alle drei Haken? ${em(E.haken, 'font-size:.82em;top:-.04em')}<span>Bewerben in 60 Sek. – ohne Lebenslauf</span></b><span class="btn">Bewerben${ICON_ARROW}</span></div>
 </div>
 ${decoBottom(tall)}`);
 }
@@ -245,12 +260,12 @@ h1 .l2 small{font-family:'Red Hat Text';font-size:31px;font-weight:700;letter-sp
 .text p b{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .chips{flex-wrap:nowrap}
-.chips span{white-space:nowrap;font-size:23px;font-weight:700;border:2px solid rgba(185,207,127,.55);color:${CI.acc};padding:9px 15px 8px;border-radius:999px}
+.chips > span{white-space:nowrap;font-size:23px;font-weight:700;border:2px solid rgba(185,207,127,.55);color:${CI.acc};padding:9px 15px 8px;border-radius:999px}
 .foot{padding-top:24px}
 `;
   return page(w, h, css, `
 <div class="stack">
-  <div class="row"><div class="kicker">Genug vom Fernverkehr?</div><div class="lg"><img class="logo" src="${LOGO}" alt="Graf"></div></div>
+  <div class="row"><div class="kicker">Genug vom Fernverkehr? ${em(E.strasse)}</div><div class="lg"><img class="logo" src="${LOGO}" alt="Graf"></div></div>
   <h1 class="d"><span class="l1">Dein Revier:</span><span class="l2"><b>50 km.</b><small>Umkreis um<br>${T.ort}.</small></span></h1>
   <div class="win">
     ${bar(-30, 0, 70, winH, CI.olive, 'top:0')}${bar(62, 0, 30, winH, CI.green, 'top:0')}
@@ -258,7 +273,7 @@ h1 .l2 small{font-family:'Red Hat Text';font-size:31px;font-weight:700;letter-sp
   </div>
   <div class="text">
     <p><b>${T.stelle} ${T.mwd}</b> für den Kipper im Baustellenverkehr. Mit LKW-Führerschein C/CE und Kipper-Erfahrung.</p>
-    <div class="chips">${['Übertarifliche Prämien', 'Altersvorsorge', 'E-Bike-Leasing', 'Seit 1934'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="chips">${CHIPS_E.map(([e, x]) => `<span>${em(e)} ${x}</span>`).join('')}</div>
   </div>
   <div class="foot"><span class="btn">${T.cta}${ICON_ARROW}</span><small>${T.ctaKlein}</small></div>
 </div>
@@ -302,9 +317,8 @@ h1 span{font-size:.42em;color:${CI.acc};margin-left:10px;letter-spacing:.04em}
 .list li{font-size:21px;gap:10px}
 .list i{width:26px;height:26px;margin-top:-1px;border-radius:6px;background:${CI.olive}}
 .bieten{display:flex;gap:16px;margin-top:18px;font-size:16px;font-weight:700;color:${CI.acc}}
-.bieten span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.bieten i{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:${CI.green};outline:1.5px solid rgba(185,207,127,.35)}
-.bieten i svg{width:62%;height:62%}
+.bieten > span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bieten .e{font-size:19px}
 `;
   return page(QW, QH, css, `
 ${quarFenster(x0, 'background-position:44% 40%')}
@@ -313,9 +327,9 @@ ${quarFenster(x0, 'background-position:44% 40%')}
   <div class="qlogo"><img class="logo" src="${LOGO}" alt="Graf"></div>
   <div class="kicker">Wir suchen dich als</div>
   <h1 class="d">${T.stelle}<span>${T.mwd}</span></h1>
-  <div class="sub">Kipper im Baustellenverkehr · Standort ${T.ort}</div>
+  <div class="sub">${em(E.lkw)} Kipper im Baustellenverkehr · ${em(E.ort)} Standort ${T.ort}</div>
   <ul class="list">${T.muss.map(x => `<li><i>${ICON_CHECK}</i><span>${x}</span></li>`).join('')}</ul>
-  <div class="bieten">${['Übertarifliche Prämien', 'Altersvorsorge', 'Seit 1934'].map(x => `<span><i>${ICON_PLUS}</i>${x}</span>`).join('')}</div>
+  <div class="bieten">${[[E.geld, 'Übertarifliche Prämien'], [E.schutz, 'Altersvorsorge'], [E.hand, 'Seit 1934']].map(([e, x]) => `<span>${em(e)}${x}</span>`).join('')}</div>
   <div class="foot"><span class="btn">${T.cta}${ICON_ARROW}</span><small>${T.ctaKlein}</small></div>
 </div>`);
 }
@@ -329,12 +343,12 @@ function checkQuer() {
 .bands{display:flex;flex-direction:column;align-items:flex-start;margin:16px 0 0 -${QPAD}px}
 .band{position:relative;padding:0 30px 0 ${QPAD}px}
 .band::before{content:"";position:absolute;inset:0 0 0 -60px;transform:skewX(-${SLANT}deg);transform-origin:0 100%;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.band span{position:relative;display:block;font-family:'Bebas Neue';line-height:1}
+.band > span{position:relative;display:block;font-family:'Bebas Neue';line-height:1}
 .b1::before{background:${CI.olive}}
-.b1 span{font-size:62px;padding-top:7px;color:#fff}
+.b1 > span{font-size:62px;padding-top:7px;color:#fff}
 .b2::before{background:#fff}
-.b2 span{font-size:104px;padding-top:8px;color:${CI.olive};margin-bottom:-6px}
-.checks{list-style:none;display:grid;gap:10px;margin-top:20px}
+.b2 > span{font-size:104px;padding-top:8px;color:${CI.olive};margin-bottom:-6px}
+.checks{list-style:none;display:grid;gap:9px;margin-top:14px}
 .checks li{display:flex;align-items:center;gap:12px;background:#fff;color:${CI.dark};border-radius:9px;padding:9px 14px;font-size:19px;font-weight:700;line-height:1.2;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .checks li i{flex:0 0 auto;width:28px;height:28px;border-radius:6px;background:${CI.olive};display:grid;place-items:center}
 .checks li i svg{width:18px;height:18px}
@@ -346,13 +360,13 @@ function checkQuer() {
 ${quarFenster(x0, 'background-size:900px 1200px;background-position:-74px -250px')}
 <div class="stack">
   <div class="row"><div class="qlogo"><img class="logo" src="${LOGO}" alt="Graf"></div><div class="pill">${T.stelle} ${T.mwd}</div></div>
-  <div class="bands"><div class="band b1"><span>Du fährst</span></div><div class="band b2"><span>Kipper?</span></div></div>
+  <div class="bands"><div class="band b1"><span>Du fährst</span></div><div class="band b2"><span>Kipper? ${em(E.lkw, 'font-size:.56em;top:-.2em')}</span></div></div>
   <ul class="checks">
     <li><i>${ICON_CHECK}</i><span>einen LKW-Führerschein C/CE hast</span></li>
     <li><i>${ICON_CHECK}</i><span>Erfahrung im Kipperbetrieb mitbringst</span></li>
     <li><i>${ICON_CHECK}</i><span>Baustellenverkehr fahren willst<small>Umkreis 50&nbsp;km um ${T.ort} – kein Fernverkehr</small></span></li>
   </ul>
-  <div class="foot"><b>Alle drei Haken?</b><span class="btn">Bewerben${ICON_ARROW}</span></div>
+  <div class="foot"><b>Alle drei Haken? ${em(E.haken, 'font-size:.82em;top:-.04em')}</b><span class="btn">Bewerben${ICON_ARROW}</span></div>
 </div>`);
 }
 
@@ -370,16 +384,17 @@ h1 .l2 small{font-family:'Red Hat Text';font-size:19px;font-weight:700;letter-sp
 .text p{margin-top:18px;font-size:19px;font-weight:600;line-height:1.32;color:rgba(255,255,255,.9)}
 .text p b{color:#fff}
 .chips{display:flex;gap:8px;margin-top:12px}
-.chips span{white-space:nowrap;font-size:15px;font-weight:700;border:1.5px solid rgba(185,207,127,.55);color:${CI.acc};padding:6px 11px 5px;border-radius:999px}
+.chips > span{white-space:nowrap;font-size:15px;font-weight:700;border:1.5px solid rgba(185,207,127,.55);color:${CI.acc};padding:6px 10px 5px;border-radius:999px}
+.chips{gap:7px}
 `;
   return page(QW, QH, css, `
 ${quarFenster(x0, 'background-size:1200px 1600px;background-position:-6px -628px')}
 <div class="stack">
-  <div class="row"><div class="kicker">Genug vom Fernverkehr?</div><div class="qlogo"><img class="logo" src="${LOGO}" alt="Graf"></div></div>
+  <div class="row"><div class="kicker">Genug vom Fernverkehr? ${em(E.strasse)}</div><div class="qlogo"><img class="logo" src="${LOGO}" alt="Graf"></div></div>
   <h1 class="d"><span class="l1">Dein Revier:</span><span class="l2"><b>50 km.</b><small>Umkreis um<br>${T.ort}.</small></span></h1>
   <div class="text">
     <p><b>${T.stelle} ${T.mwd}</b> für den Kipper im Baustellenverkehr. Mit LKW-Führerschein C/CE und Kipper-Erfahrung.</p>
-    <div class="chips">${['Übertarifliche Prämien', 'Altersvorsorge', 'E-Bike-Leasing', 'Seit 1934'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="chips">${CHIPS_E.map(([e, x]) => `<span>${em(e)} ${x}</span>`).join('')}</div>
   </div>
   <div class="foot"><span class="btn">${T.cta}${ICON_ARROW}</span><small>${T.ctaKlein}</small></div>
 </div>`);
@@ -455,9 +470,14 @@ const p = await ctx.newPage();
 for (const job of JOBS) {
   if (nur.length && !nur.some(n => job.datei.includes(n))) continue;
   if (/undefined|NaN/.test(job.html.replace(/data:[^)"']+/g, ''))) throw new Error('Platzhalter im Text: ' + job.datei);
+  const benutzt = [...new Set(job.html.replace(/data:[^)"']+/g, '').match(/\p{Extended_Pictographic}/gu) || [])];
+  const fremd = benutzt.filter(x => !EMOJI_OK.has(x));
+  if (fremd.length) throw new Error(`Emoji nicht in der eingebetteten Schrift: ${fremd.join(' ')} (${job.datei})`);
   await p.setViewportSize({ width: job.w, height: job.h });
   await p.setContent(job.html, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
+  const fehlt = await p.evaluate(list => list.filter(x => !document.fonts.check("40px 'Graf Emoji'", x)), benutzt);
+  if (fehlt.length) throw new Error(`Emoji-Schrift liefert nicht: ${fehlt.join(' ')} (${job.datei})`);
   // Qualitätsprüfung: nichts darf aus dem Inhaltsbereich oder dem Bild laufen
   const fehler = await p.evaluate(({ W, H, S, R, K }) => {
     const out = [];
