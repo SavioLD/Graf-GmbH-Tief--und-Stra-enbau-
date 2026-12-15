@@ -192,6 +192,10 @@ Jedes Motiv gibt es in allen drei Platzierungen – ein Ordner je Format:
 Dazu `werbetexte.md` mit den 3 Textvarianten (Primärtext, Überschrift,
 Beschreibung) – jede passt zu jedem Creative und jedem Format.
 
+`meta-formular.md` enthält das Meta-Sofortformular zum Reinkopieren: nur die
+drei K.-o.-Kriterien als Ja/Nein-Fragen, Vorname und Nachname getrennt,
+Datenschutz-Kurzfassung, Abschlussbildschirme.
+
 Alle Creatives nennen die Pflicht-Voraussetzungen (Führerschein C/CE,
 Kipper-Erfahrung) – das filtert unpassende Bewerber schon in der Anzeige.
 
